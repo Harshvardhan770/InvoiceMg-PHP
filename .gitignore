@@ -1,0 +1,13 @@
+# config & secrets
+includes/config.php
+.env
+
+# database dumps and logs
+DATABASE FILE/*.sql
+error_log
+
+# generated files / deps
+node_modules/
+vendor/
+.DS_Store
+invoices/
