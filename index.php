@@ -30,12 +30,11 @@ include('functions.php');
 			    		 	<div class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></div>
 			    			<input class="form-control required" placeholder="Password" name="password" type="password" placeholder="Enter Password">
 			    		</div>
-			    		<div class="checkbox">
+			    		<!-- <div class="checkbox">
 			    	    	<label>
 			    	    		<input name="remember" type="checkbox" value="Remember Me"> Remember Me
 			    	    	</label>
-			    	    	<!--a href="forgot.php" class="float-right">Forgot password?</a-->
-			    	    </div>
+			    	    </div> -->
 			    		<button type="button" id="btn-login" class="btn btn-danger btn-block">Login</button><br>
 			    	</fieldset>
 		      	</form>

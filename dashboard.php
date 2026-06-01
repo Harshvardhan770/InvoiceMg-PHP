@@ -1,10 +1,4 @@
 <?php
-/*******************************************************************************
-*  Invoice Management System                                                *
-*                                                                              *
-* Version: 1.0	                                                               *
-* Developer:  Abhishek Raj                                   				           *
-*******************************************************************************/
 
 include('header.php');
 include('functions.php');
@@ -13,10 +7,9 @@ include_once("includes/config.php");
 ?>
 
 <section class="content">
-      <!-- Small boxes (Stat box) -->
       <div class="row">
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
+
           <div class="small-box bg-green">
             <div class="inner">
               <h3><?php 
@@ -35,9 +28,8 @@ include_once("includes/config.php");
             
           </div>
         </div>
-        <!-- ./col -->
+
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
           <div class="small-box bg-purple">
             <div class="inner">
               <h3><?php 
@@ -56,9 +48,8 @@ include_once("includes/config.php");
             
           </div>
         </div>
-        <!-- ./col -->
+
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
           <div class="small-box bg-yellow">
             <div class="inner">
             <h3><?php 
@@ -77,9 +68,8 @@ include_once("includes/config.php");
             
           </div>
         </div>
-        <!-- ./col -->
+
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
           <div class="small-box bg-red">
             <div class="inner">
             <h3><?php 
@@ -98,15 +88,14 @@ include_once("includes/config.php");
             
           </div>
         </div>
-        <!-- ./col -->
       </div>
-      <!-- /.row -->
 
 
-      <!-- 2nd row -->
+
+
       <div class="row">
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
+
           <div class="small-box bg-primary">
             <div class="inner">
               <h3><?php 
@@ -127,7 +116,7 @@ include_once("includes/config.php");
         </div>
 
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
+
           <div class="small-box bg-maroon">
             <div class="inner">
               <h3><?php 
@@ -148,7 +137,7 @@ include_once("includes/config.php");
         </div>
 
         <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
+
           <div class="small-box bg-olive">
             <div class="inner">
             <h3><?php 
@@ -172,10 +161,4 @@ include_once("includes/config.php");
      
 
     </section>
-    <!-- /.content -->
 
-
-
-<?php
-	include('footer.php');
-?>

@@ -1,5 +1,5 @@
 <?php
-	//check login
+
 	include("session.php");
 ?>
 
@@ -9,7 +9,6 @@
 	<meta charset="UTF-8">
 	<title>Invoice Manager</title>
 
-	<!-- JS -->
 	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 	<script src="js/moment.js"></script>
 	<script src="js/bootstrap.min.js"></script>
@@ -19,10 +18,8 @@
 	<script src="js/bootstrap.password.js"></script>
 	<script src="js/scripts.js"></script>
 	
-	<!-- AdminLTE App -->
 	<script src="dist/js/app.min.js"></script>
 
-	<!-- CSS -->
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/bootstrap.datetimepicker.css">
 	<link rel="stylesheet" href="//cdn.datatables.net/1.10.7/css/jquery.dataTables.css">

@@ -6,28 +6,24 @@ include('functions.php');
 
 $getID = $_GET['id'];
 
-// output any connection error
 if ($mysqli->connect_error) {
 	die('Error : ('.$mysqli->connect_errno .') '. $mysqli->connect_error);
 }
 
-// the query
 $query = "SELECT * FROM users WHERE id = '" . $mysqli->real_escape_string($getID) . "'";
 
 $result = mysqli_query($mysqli, $query);
 
-// mysqli select query
 if($result) {
 	while ($row = mysqli_fetch_assoc($result)) {
-		$name = $row['name']; // name
-		$username = $row['username']; // username
-		$email = $row['email']; // email address
-		$phone = $row['phone']; // phone number
-		$password = $row['password']; // password
+		$name = $row['name']; 
+		$username = $row['username']; 
+		$email = $row['email']; 
+		$phone = $row['phone']; 
+		$password = $row['password']; 
 	}
 }
 
-/* close connection */
 $mysqli->close();
 
 ?>

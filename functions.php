@@ -3,18 +3,16 @@
 
 include_once("includes/config.php");
 
-// get invoice list
+
 function getInvoices() {
 
-	// Connect to the database
+
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 		die('Error : ('.$mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
     $query = "SELECT * 
 		FROM invoices i
 		JOIN customers c
@@ -22,10 +20,8 @@ function getInvoices() {
 		WHERE i.invoice = c.invoice
 		ORDER BY i.invoice";
 
-	// mysqli select query
 	$results = $mysqli->query($query);
 
-	// mysqli select query
 	if($results) {
 
 		print '<table class="table table-striped table-hover table-bordered" id="data-table" cellspacing="0"><thead><tr>
@@ -58,7 +54,7 @@ function getInvoices() {
 				}
 
 			print '
-				    <td><a href="invoice-edit.php?id='.$row["invoice"].'" class="btn btn-primary btn-xs"><span class="glyphicon glyphicon-edit" aria-hidden="true"></span></a> <a href="#" data-invoice-id="'.$row['invoice'].'" data-email="'.$row['email'].'" data-invoice-type="'.$row['invoice_type'].'" data-custom-email="'.$row['custom_email'].'" class="btn btn-success btn-xs email-invoice"><span class="glyphicon glyphicon-envelope" aria-hidden="true"></span></a> <a href="invoices/'.$row["invoice"].'.pdf" class="btn btn-info btn-xs" target="_blank"><span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span></a> <a data-invoice-id="'.$row['invoice'].'" class="btn btn-danger btn-xs delete-invoice"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></a></td>
+				    <td><a href="invoice-edit.php?id='.$row["invoice"].'" class="btn btn-primary btn-xs"><span class="glyphicon glyphicon-edit" aria-hidden="true"></span></a> <a data-invoice-id="'.$row['invoice'].'" class="btn btn-danger btn-xs delete-invoice"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></a></td>
 			    </tr>
 			';
 
@@ -72,65 +68,49 @@ function getInvoices() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
 
-	// close connection 
 	$mysqli->close();
 
 }
 
-// Initial invoice number
 function getInvoiceId() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	$query = "SELECT invoice FROM invoices ORDER BY invoice DESC LIMIT 1";
+	$query = "SELECT MAX(CAST(SUBSTRING(invoice, LENGTH('".INVOICE_PREFIX."')+1) AS UNSIGNED)) AS max_num FROM invoices WHERE invoice LIKE '".INVOICE_PREFIX."%'";
 
 	if ($result = $mysqli->query($query)) {
 
-		$row_cnt = $result->num_rows;
-
 	    $row = mysqli_fetch_assoc($result);
 
-	    //var_dump($row);
-
-	    if($row_cnt == 0){
-			echo INVOICE_INITIAL_VALUE;
+	    if($row['max_num'] === NULL){
+			echo INVOICE_PREFIX . INVOICE_INITIAL_VALUE;
 		} else {
-			echo $row['invoice'] + 1; 
+			echo INVOICE_PREFIX . ($row['max_num'] + 1);
 		}
 
-	    // Frees the memory associated with a result
 		$result->free();
 
-		// close connection 
 		$mysqli->close();
 	}
-	
+
 }
 
-// populate product dropdown for invoice creation
 function popProductsList() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
 	$query = "SELECT * FROM products ORDER BY product_name ASC";
 
-	// mysqli select query
 	$results = $mysqli->query($query);
 
 	if($results) {
@@ -147,29 +127,22 @@ function popProductsList() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
 
-	// close connection 
 	$mysqli->close();
 
 }
 
-// populate product dropdown for invoice creation
 function popCustomersList() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
 	$query = "SELECT * FROM store_customers ORDER BY name ASC";
 
-	// mysqli select query
 	$results = $mysqli->query($query);
 
 	if($results) {
@@ -203,29 +176,23 @@ function popCustomersList() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
-
-	// close connection 
+ 
 	$mysqli->close();
 
 }
 
-// get products list
 function getProducts() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
 	$query = "SELECT * FROM products ORDER BY product_name ASC";
 
-	// mysqli select query
+
 	$results = $mysqli->query($query);
 
 	if($results) {
@@ -259,28 +226,21 @@ function getProducts() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
 
-	// close connection 
 	$mysqli->close();
 }
 
-// get user list
 function getUsers() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
 	$query = "SELECT * FROM users ORDER BY username ASC";
 
-	// mysqli select query
 	$results = $mysqli->query($query);
 
 	if($results) {
@@ -316,28 +276,21 @@ function getUsers() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
 
-	// close connection 
 	$mysqli->close();
 }
 
-// get user list
 function getCustomers() {
 
-	// Connect to the database
 	$mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-	// output any connection error
 	if ($mysqli->connect_error) {
 	    die('Error : ('. $mysqli->connect_errno .') '. $mysqli->connect_error);
 	}
 
-	// the query
 	$query = "SELECT * FROM store_customers ORDER BY name ASC";
 
-	// mysqli select query
 	$results = $mysqli->query($query);
 
 	if($results) {
@@ -371,10 +324,8 @@ function getCustomers() {
 
 	}
 
-	// Frees the memory associated with a result
 	$results->free();
 
-	// close connection 
 	$mysqli->close();
 }
 

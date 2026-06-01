@@ -20,7 +20,7 @@ class invoicr extends FPDF_rotation
 	var $due;
 	var $from;
 	var $to;
-	var $ship; // ADDED SHIPPING
+	var $ship; 
 	var $items;
 	var $totals;
 	var $badge;
@@ -28,11 +28,7 @@ class invoicr extends FPDF_rotation
 	var $footernote;
 	var $dimensions;
 	
-	/*******************************************************************************
-	*                                                                              *
-	*                               Public methods                                 *
-	*                                                                              *
-	*******************************************************************************/
+
 	function invoicr($size='A4',$currency='€',$language='en')
 	{
 		$this->columns = 5;
@@ -183,7 +179,7 @@ class invoicr extends FPDF_rotation
 	    	$this->Image($this->logo,$this->margins['l'],$this->margins['t'],$this->dimensions[0],$this->dimensions[1]);
 	    }
 
-	    //Title
+
 		$this->SetTextColor(0,0,0);
 		$this->SetFont($this->font,'B',20);
 	    $this->Cell(0,5,iconv("UTF-8", "ISO-8859-1",strtoupper($this->title)),0,1,'R');
@@ -191,11 +187,11 @@ class invoicr extends FPDF_rotation
 		$this->Ln(5);
 		
 		$lineheight = 5;
-		//Calculate position of strings
+
 		$this->SetFont($this->font,'B',9);	
 		$positionX = $this->document['w']-$this->margins['l']-$this->margins['r']-max(strtoupper($this->GetStringWidth($this->l['number'])),strtoupper($this->GetStringWidth($this->l['date'])),strtoupper($this->GetStringWidth($this->l['due'])))-35;
 		
-	    //Number
+
 	    $this->Cell($positionX,$lineheight);
 	    
 	    $this->SetTextColor($this->color[0],$this->color[1],$this->color[2]);
@@ -204,7 +200,7 @@ class invoicr extends FPDF_rotation
 		$this->SetFont($this->font,'',9);
 		$this->Cell(0,$lineheight,$this->reference,0,1,'R');
 		
-		//Date
+
 		$this->Cell($positionX,$lineheight);
 		$this->SetFont($this->font,'B',9);
 		$this->SetTextColor($this->color[0],$this->color[1],$this->color[2]);
@@ -213,7 +209,7 @@ class invoicr extends FPDF_rotation
 		$this->SetFont($this->font,'',9);
 		$this->Cell(0,$lineheight,$this->date,0,1,'R');
 		
-		//Due date
+
 		if($this->due) 
 		{
 			$this->Cell($positionX,$lineheight);
@@ -225,7 +221,7 @@ class invoicr extends FPDF_rotation
 			$this->Cell(0,$lineheight,$this->due,0,1,'R');
 		}
 		
-		//First page
+
 		if($this->PageNo()==1) 
 		{
 		
@@ -246,23 +242,23 @@ class invoicr extends FPDF_rotation
 			{
 				$to = $this->l['to'];
 				$from = $this->l['from'];
-				$ship = $this->l['ship']; // ADDED SHIPPING
+				$ship = $this->l['ship']; 
 
 				$this->l['to'] = $from;
 				$this->l['from'] = $to;
-				$this->l['ship'] = $from; // ADDED SHIPPING
+				$this->l['ship'] = $from; 
 
 				$to = $this->to;
 				$from = $this->from;
-				$ship = $this->ship; // ADDED SHIPPING
+				$ship = $this->ship; 
 
 				$this->to = $from;
 				$this->from = $to;
-				$this->ship = $from; // ADDED SHIPPING
+				$this->ship = $from; 
 			}
 			$this->Cell($width,$lineheight,strtoupper($this->l['from']),0,0,'L');
 			$this->Cell($width,$lineheight,strtoupper($this->l['to']),0,0,'L');
-			$this->Cell(0,$lineheight,strtoupper($this->l['ship']),0,0,'L'); // ADDED SHIPPING
+			$this->Cell(0,$lineheight,strtoupper($this->l['ship']),0,0,'L'); 
 			$this->Ln(7);
 			$this->SetLineWidth(0.3);
 			$this->Line($this->margins['l'], $this->GetY(),$this->margins['l']+$width-10, $this->GetY());
@@ -274,14 +270,14 @@ class invoicr extends FPDF_rotation
 			$this->SetFont($this->font,'B',10);
 			$this->Cell($width,$lineheight,$this->from[0],0,0,'L');
 			$this->Cell($width,$lineheight,$this->to[0],0,0,'L');
-			$this->Cell(0,$lineheight,$this->ship[0],0,0,'L'); // ADDED SHIPPING
+			$this->Cell(0,$lineheight,$this->ship[0],0,0,'L'); 
 			$this->SetFont($this->font,'',8);
 			$this->SetTextColor(100,100,100);
 			$this->Ln(7);
-			for($i=0; $i<max(count($this->from),count($this->to),count($this->ship)); $i++) { // ADDED SHIPPING
+			for($i=0; $i<max(count($this->from),count($this->to),count($this->ship)); $i++) { 
 				$this->Cell($width,$lineheight,iconv("UTF-8", "ISO-8859-1",$this->from[$i]),0,0,'L');
 				$this->Cell($width,$lineheight,iconv("UTF-8", "ISO-8859-1",$this->to[$i]),0,0,'L');
-				$this->Cell(0,$lineheight,iconv("UTF-8", "ISO-8859-1",$this->ship[$i]),0,0,'L'); // ADDED SHIPPING
+				$this->Cell(0,$lineheight,iconv("UTF-8", "ISO-8859-1",$this->ship[$i]),0,0,'L'); 
 				$this->Ln(5);
 			}	
 			$this->Ln(-6);
@@ -289,7 +285,6 @@ class invoicr extends FPDF_rotation
 
 		$this->Ln(5);
 	
-		//Table header
 		if(!isset($this->productsEnded)) 
 		{
 			$width_other = ($this->document['w']-$this->margins['l']-$this->margins['r']-$this->firstColumnWidth-($this->columns*$this->columnSpacing))/($this->columns-1);
@@ -332,7 +327,7 @@ class invoicr extends FPDF_rotation
 			{
 				if($item['description']) 
 				{
-					//Precalculate height
+
 					$calculateHeight = new invoicr;
 					$calculateHeight->addPage();
 					$calculateHeight->setXY(0,0);
@@ -360,13 +355,13 @@ class invoicr extends FPDF_rotation
 					$this->SetXY($x,$this->GetY()+8);
 					$this->SetFont($this->font,'',7);			
 					$this->MultiCell($this->firstColumnWidth,3,iconv("UTF-8", "ISO-8859-1",$item['description']),0,'L',1);
-					//Calculate Height
+					
 					$newY = $this->GetY();
 					$cHeight = $newY-$resetY+2;
-					//Make our spacer cell the same height
+					
 					$this->SetXY($x-1,$resetY);
 					$this->Cell(1,$cHeight,'',0,0,'L',1);
-					//Draw empty cell
+					
 					$this->SetXY($x,$newY);
 					$this->Cell($this->firstColumnWidth,2,'',0,0,'L',1);
 					$this->SetXY($resetX,$resetY);	
@@ -400,7 +395,6 @@ class invoicr extends FPDF_rotation
 		$badgeX = $this->getX();
 		$badgeY = $this->getY();
 		
-		//Add totals
 		if($this->totals) 
 		{
 			foreach($this->totals as $total) 
@@ -439,8 +433,6 @@ class invoicr extends FPDF_rotation
 		$this->Ln();
 		$this->Ln(3);
 		
-		
-		//Badge
 		if($this->badge) 
 		{
 			$badge = ' '.strtoupper($this->badge).' ';
@@ -464,8 +456,7 @@ class invoicr extends FPDF_rotation
 				$this->Ln(18);
 			}
 		}
-		
-		//Add information
+
 		foreach($this->addText as $text) 
 		{
 			if($text[0] == 'title') 
@@ -497,12 +488,7 @@ class invoicr extends FPDF_rotation
 		$this->Cell(0,10,$this->footernote,0,0,'L');
 		$this->Cell(0,10,$this->l['page'].' '.$this->PageNo().' '.$this->l['page_of'].' {nb}',0,0,'R');
 	}
-	
-	/*******************************************************************************
-	*                                                                              *
-	*                               Private methods                                *
-	*                                                                              *
-	*******************************************************************************/
+
 	private function setLanguage($language)
 	{
 		$this->language = $language;

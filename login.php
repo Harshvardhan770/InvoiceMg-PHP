@@ -1,10 +1,4 @@
 <?php
-/*******************************************************************************
-* Invoice Management System                                               *
-*                                                                              *
-* Version: 1.0	                                                               *
-* Developer:  Abhishek Raj                                    				   *
-*******************************************************************************/
 
 include('header.php');
 
@@ -18,21 +12,24 @@ if ($mysqli->connect_error) {
 
 session_start();
 if($_POST['username'] != "" && $_POST['password'] != "") {
-    extract($_POST);
+    $username = mysqli_real_escape_string($mysqli, $_POST['username']);
+    $password = mysqli_real_escape_string($mysqli, $_POST['password']);
 
-    $username = mysqli_real_escape_string($mysqli,$_POST['username']);
-    $pass_encrypt = mysqli_real_escape_string($mysqli,$_POST['password']);
+    // Use prepared statement to select user by username only
+    $stmt = $mysqli->prepare("SELECT * FROM `users` WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
 
-    $fetch = $mysqli->query("SELECT * FROM `users` WHERE username='$username' AND `password` = '$pass_encrypt'");
-
-    $row = mysqli_fetch_array($fetch);
-
-    if (password_verify($pass_encrypt, $row['passowrd']){
-        $_SESSION['login_username'] = $row['username'];    
-        echo 1;  
+    if ($row && md5($password) === $row['password']) {
+        $_SESSION['login_username'] = $row['username'];
+        echo 1;
     } else {
         echo 0;
     }
+
+    $stmt->close();
 
 } else {
 

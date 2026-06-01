@@ -6,29 +6,27 @@ include('functions.php');
 
 $getID = $_GET['id'];
 
-// Connect to the database
+
 $mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-// output any connection error
+
 if ($mysqli->connect_error) {
 	die('Error : ('.$mysqli->connect_errno .') '. $mysqli->connect_error);
 }
 
-// the query
+
 $query = "SELECT * FROM products WHERE product_id = '" . $mysqli->real_escape_string($getID) . "'";
 
 $result = mysqli_query($mysqli, $query);
 
-// mysqli select query
+
 if($result) {
 	while ($row = mysqli_fetch_assoc($result)) {
-		$product_name = $row['product_name']; // product name
-		$product_desc = $row['product_desc']; // product description
-		$product_price = $row['product_price']; // product price
-	}
+		$product_name = $row['product_name'];
+		$product_desc = $row['product_desc'];
+		$product_price = $row['product_price'];
 }
-
-/* close connection */
+}
 $mysqli->close();
 
 ?>

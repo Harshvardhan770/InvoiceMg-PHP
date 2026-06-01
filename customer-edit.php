@@ -6,43 +6,38 @@ include('functions.php');
 
 $getID = $_GET['id'];
 
-// Connect to the database
 $mysqli = new mysqli(DATABASE_HOST, DATABASE_USER, DATABASE_PASS, DATABASE_NAME);
 
-// output any connection error
 if ($mysqli->connect_error) {
 	die('Error : ('.$mysqli->connect_errno .') '. $mysqli->connect_error);
 }
 
-// the query
 $query = "SELECT * FROM store_customers WHERE id = '" . $mysqli->real_escape_string($getID) . "'";
 
 $result = mysqli_query($mysqli, $query);
 
-// mysqli select query
 if($result) {
 	while ($row = mysqli_fetch_assoc($result)) {
 
-		$customer_name = $row['name']; // customer name
-		$customer_email = $row['email']; // customer email
-		$customer_address_1 = $row['address_1']; // customer address
-		$customer_address_2 = $row['address_2']; // customer address
-		$customer_town = $row['town']; // customer town
-		$customer_county = $row['county']; // customer county
-		$customer_postcode = $row['postcode']; // customer postcode
-		$customer_phone = $row['phone']; // customer phone number
+		$customer_name = $row['name']; 
+		$customer_email = $row['email'];
+		$customer_address_1 = $row['address_1']; 
+		$customer_address_2 = $row['address_2']; 
+		$customer_town = $row['town']; 
+		$customer_county = $row['county']; 
+		$customer_postcode = $row['postcode']; 
+		$customer_phone = $row['phone'];
 		
-		//shipping
-		$customer_name_ship = $row['name_ship']; // customer name (shipping)
-		$customer_address_1_ship = $row['address_1_ship']; // customer address (shipping)
-		$customer_address_2_ship = $row['address_2_ship']; // customer address (shipping)
-		$customer_town_ship = $row['town_ship']; // customer town (shipping)
-		$customer_county_ship = $row['county_ship']; // customer county (shipping)
-		$customer_postcode_ship = $row['postcode_ship']; // customer postcode (shipping)
+
+		$customer_name_ship = $row['name_ship']; 
+		$customer_address_1_ship = $row['address_1_ship']; 
+		$customer_address_2_ship = $row['address_2_ship'];
+		$customer_town_ship = $row['town_ship']; 
+		$customer_county_ship = $row['county_ship']; 
+		$customer_postcode_ship = $row['postcode_ship'];
 	}
 }
 
-/* close connection */
 $mysqli->close();
 
 ?>

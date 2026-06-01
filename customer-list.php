@@ -42,9 +42,9 @@ include('functions.php');
         <button type="button" data-dismiss="modal" class="btn btn-primary" id="delete">Delete</button>
 		<button type="button" data-dismiss="modal" class="btn">Cancel</button>
       </div>
-    </div><!-- /.modal-content -->
-  </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+    </div>
+  </div>
+</div>
 
 <?php
 	include('footer.php');

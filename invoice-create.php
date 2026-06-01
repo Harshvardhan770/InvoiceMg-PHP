@@ -6,7 +6,6 @@ include('functions.php');
 ?>
 
 		<h2>Create New <span class="invoice_type">Invoice</span> </h2>
-		<!-- <hr> -->
 
 		<div id="response" class="alert alert-success" style="display:none;">
 			<a href="#" class="close" data-dismiss="alert">&times;</a>
@@ -86,7 +85,7 @@ include('functions.php');
 										<input type="text" class="form-control margin-bottom copy-input required" name="customer_town" id="customer_town" placeholder="Town" tabindex="5">		
 									</div>
 									<div class="form-group no-margin-bottom">
-										<input type="text" class="form-control copy-input required" name="customer_postcode" id="customer_postcode" placeholder="Postcode" tabindex="7">					
+										<input type="text" class="form-control copy-input required " name="customer_postcode" id="customer_postcode" placeholder="Postcode" tabindex="7">					
 									</div>
 								</div>
 								<div class="col-xs-6">
@@ -260,9 +259,7 @@ include('functions.php');
 				</div>
 
 		
-					<div class="col-xs-6">
-						<input type="email" name="custom_email" id="custom_email" class="custom_email_textarea" placeholder="Enter custom email if you wish to override the default invoice type email msg!"></input>
-					</div>
+
 
 					<div class="col-xs-6 margin-top btn-group">
 						<input type="submit" id="action_create_invoice" class="btn btn-success float-right" value="Create Invoice" data-loading-text="Creating...">
